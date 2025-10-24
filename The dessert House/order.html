@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>The Dessert House Order</title>
+    <link rel="stylesheet" href="headerfooter.css">
+    <style>
+        body {
+    font-family: Arial, sans-serif;
+    background: #fff;
+    margin: 0;
+    padding: 0;
+    color: #301c16;
+}
+.container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 20px;
+}
+h2 {
+    text-align: center;
+    color: #aa3a52;
+}
+.note {
+    text-align: center;
+    color: #e44444;
+    font-size: 0.95em;
+    margin-bottom: 16px;
+}
+.order-section {
+    display: flex;
+    margin-bottom: 32px;
+    gap: 36px;
+}
+.left, .right {
+    flex: 1;
+}
+.dessert-img {
+    width: 100%;
+    max-width: 350px;
+    display: block;
+    margin: 0 auto;
+}
+.toggle-btns {
+    margin-bottom: 18px;
+    text-align: center;
+}
+.toggle {
+    background: #fff;
+    border: 1px solid #aa3a52;
+    color: #aa3a52;
+    padding: 8px 20px;
+    margin: 3px;
+    border-radius: 12px;
+    font-size: 1em;
+    cursor: pointer;
+    outline: none;
+    transition: background 0.2s;
+}
+.toggle.active, .toggle:hover {
+    background: #aa3a52;
+    color: #fff;
+}
+form {
+    background: #faf1f6;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 3px 12px #ddd;
+}
+.row {
+    display: flex;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.field-group {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.field-group label {
+    font-size: 0.92em;
+    margin-bottom: 4px;
+    color: #333;
+}
+
+.field-group span {
+    color: red;
+    font-size: 1em;
+}
+
+.field-group input,
+.field-group textarea {
+    padding: 8px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    font-size: 1em;
+    margin-bottom: 2px;
+}
+
+.field-group textarea {
+    resize: vertical;
+    min-height: 54px;
+    font-family: Arial, sans-serif;
+}
+
+.full-width {
+    width: 100%;
+    margin-bottom: 10px;
+}
+
+.submit-group {
+    text-align: center;
+    margin-top: 10px;
+}
+
+.submit-group button {
+    background: #c9445b;
+    color: #fff;
+    border: none;
+    padding: 8px 35px;
+    border-radius: 8px;
+    font-size: 1.1em;
+    cursor: pointer;
+    box-shadow: 0 1px 5px #e0aeb3;
+    transition: background 0.2s;
+}
+.submit-group button:hover {
+    background: #b13d50;
+}
+
+.address-section {
+    display: flex;
+    align-items: flex-start;
+    margin-top: 32px;
+    gap: 24px;
+}
+.map-img {
+    width: 912px;
+    height: 200px;
+    border-radius: 10px;
+    box-shadow: 0px 2px 12px #ddd;
+    object-fit: fill;
+}
+.address-info {
+    flex: 1;
+    font-size: 1em;
+}
+.shop-name {
+    color: #aa3a52;
+    font-weight: bold;
+    font-size: 1.2em;
+}
+a {
+    color: #2764cf;
+    text-decoration: none;
+}
+a:hover {
+    text-decoration: underline;
+}
+
+    </style>
+</head>
+<body>
+     <header>
+        <nav class="navbar">
+  
+  <!-- Logo -->
+  <div class="logo">
+      <img src="dessert logo.png" alt="logo">
+  </div>
+
+  <!-- Menu -->
+  <ul class="nav-links">
+      <li><a href="about.html">About Us</a></li>
+      <li><div class="drpdown" id="dessertsDropdown">
+  <div class="drpdown-selected">Desserts</div>
+  <div class="drpdown-options" id="dropdownOptions">
+    <a class="option-tag" href="/all dessert.html">All Dessert</a>
+    <a class="option-tag" href="/brownies.html">Brownies</a>
+    <a class="option-tag" href="/pastries.html">Pastry</a>
+    <a class="option-tag" href="/cupcake.html">Cup cake</a>
+    <a class="option-tag" href="/tart.html">Tart</a>
+    <a class="option-tag" href="/teacake.html">Tea cake</a>
+    <a class="option-tag" href="/jarcake.html">Jar cake</a>
+    <a class="option-tag" href="/combos.html">Combos</a>
+ </div>
+</div>
+
+<script>
+  const drpdown = document.getElementById('dessertsDropdown');
+  const options = document.getElementById('dropdownOptions');
+
+  drpdown.addEventListener('click', function(event) {
+    options.style.display = options.style.display === 'block' ? 'none' : 'block';
+  });
+
+  // Optional: Click outside closes the dropdown
+  document.addEventListener('click', function(event) {
+    if (!drpdown.contains(event.target)) {
+      options.style.display = 'none';
+    }
+  });
+</script></li>
+      <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <!-- Search -->
+  <div class="search-box">
+      
+      <div class="dropdown" id="dropdown">
+  <div class="selected"><input type="text" placeholder="Search..">    <span class="search-icon">🔍</span>
+</div>
+  <div class="options">
+    <a class="option-tag" href="#">Brownies</a>
+    <a class="option-tag" href="#">Pastry</a>
+    <a class="option-tag" href="#">Cup cake</a>
+    <a class="option-tag" href="#">Tart</a>
+    <a class="option-tag" href="#">Tea cake</a>
+    <a class="option-tag" href="#">Jar cake</a>
+  </div>
+</div>
+
+<script>
+  const dropdown = document.getElementById('dropdown');
+  dropdown.addEventListener('click', () => {
+    dropdown.classList.toggle('open');
+  });
+</script>
+      
+  </div>
+
+<!-- The login button that triggers the popup -->
+<button id="loginBtn">Login/sign Up</button>
+
+<!-- Popup Modal -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-content">
+    <button class="close-btn" id="closeModal">&times;</button>
+    <h2><b>Login / Sign Up</b></h2>
+    <input type="text" class="input-mobile" id="loginInput" placeholder="Enter Mobile Number">
+<a href="#" class="email-link" id="toggleLink">With Email</a>
+
+    <button class="otp-btn">
+      Get OTP <span class="arrow">&#8594;</span>
+    </button>
+    <p class="terms-txt">
+      By continuing I agree to The Dessert House’s Terms and Conditions and Privacy Policy.
+    </p>
+  </div>
+</div>
+    <script>
+const loginBtn = document.getElementById('loginBtn');
+const loginModal = document.getElementById('loginModal');
+const closeModal = document.getElementById('closeModal');
+
+// Show modal on login button click
+loginBtn.onclick = function() {
+  loginModal.style.display = "flex";
+}
+
+// Hide modal on close button click
+closeModal.onclick = function() {
+  loginModal.style.display = "none";
+}
+
+// Optionally: hide modal if click outside modal-content
+window.onclick = function(event) {
+  if (event.target === loginModal) {
+    loginModal.style.display = "none";
+  }
+};
+const toggleLink = document.getElementById('toggleLink');
+const loginInput = document.getElementById('loginInput');
+
+toggleLink.addEventListener('click', function(e) {
+  e.preventDefault();
+  if (toggleLink.textContent === "With Email") {
+    toggleLink.textContent = "With Mobile";
+    loginInput.placeholder = "Enter Email";
+    loginInput.type = "email";
+  } else {
+    toggleLink.textContent = "With Email";
+    loginInput.placeholder = "Enter Mobile Number";
+    loginInput.type = "text";
+  }
+});
+
+</script>
+
+</nav>
+      </header> 
+
+    <div class="container">
+        <h2>Order Online</h2>
+        <p class="note">
+            <b>Note:</b> Delivery within the limit of 5 Kms Only.<br>
+            Pick Up will be initiated through SMS once your order get ready.
+        </p>
+        <div class="order-section">
+            <div class="left">
+                <img src="47886bc25e46cb16f8a799249443a59c8346b32b.png" alt="Dessert Shop" class="dessert-img">
+            </div>
+            <div class="right">
+                <div class="toggle-btns">
+                    <button class="toggle active">Delivery</button>
+                    <button class="toggle">Pick Up</button>
+                </div>
+                <form>
+                    <div class="row">
+            <div class="field-group">
+                <label>Name <span>*</span></label>
+                <input type="text" required>
+            </div>
+            <div class="field-group">
+                <label>Mobile No <span>*</span></label>
+                <input type="text" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="field-group">
+                <label>Email ID <span>*</span></label>
+                <input type="email" required>
+            </div>
+            <div class="field-group">
+                <label>City <span>*</span></label>
+                <input type="text" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="field-group">
+                <label>Product Name <span>*</span></label>
+                <input type="text" required>
+            </div>
+            <div class="field-group">
+                <label>Quantity <span>*</span></label>
+                <input type="number" required>
+            </div>
+        </div>
+        <div class="field-group full-width">
+            <label>Delivery Address <span>*</span></label>
+            <input type="text" required>
+        </div>
+        <div class="field-group full-width">
+            <label>Message <span>*</span></label>
+            <textarea required></textarea>
+        </div>
+        <div class="submit-group">
+          <button type="submit">Submit</button>
+        </div>                </form>
+            </div>
+        </div>
+        <div class="address-section">
+                        <div class="address-info">
+            <img src="ad23c5068e7247fb137a5bf350a02ae68a7e396c.png" alt="Map" class="map-img">
+                <p class="shop-name">The Dessert House</p>
+                <p><b>Registered Address:</b><br>No. 123, Karaikudi, Tamil Nadu, India.</p>
+                <p><b>Branches:</b><br>Sivagangai, Pudukkottai, Madurai, Tiruchirapalli, Thanjavur, Thirunelveli, Vilupuram, Chennai, Coimbatore.</p>
+                <p><b>Contact Details:</b><br>+91-987 654 3210<br>
+                <a href="mailto:contact@thedesserthouse.in">contact@thedesserthouse.in</a></p>
+            </div>
+        </div>
+    </div>
+    <!-- Footer -->
+<footer>
+
+    <h2 class="title">Quick links</h2>
+
+    <div class="footer-container">
+
+        <!-- Left Logo -->
+        <div class="footer-logo">
+            <img src="dessert logo.png" alt="logo">
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Quick Links -->
+        <div class="footer-links">
+            <p><a href="/about.html">About Us</a></p>
+            <p><a href="/all dessert.html">Desserts</a></p>
+           <p> <a href="contact.html">Contact</a></p>
+           <p> <a href="/blog.html">Blogs</a></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Policies -->
+        <div class="footer-links">
+            <p><a href="faq.html">FAQ</a></p>
+            <p><a href="policy.html">Privacy Policy</a></p>
+            <p><a href="terms.html">Terms and Conditions</a></p>
+            <p><a href="refund.html">Refund Policy</a></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Contact -->
+        <div class="footer-contact">
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6B1837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.51 19.51 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.81.28 1.6.47 2.36a2 2 0 0 1-.45 2L7.91 9.09a16 16 0 0 0 6 6l2-1.21a2 2 0 0 1 2 .46c.76.19 1.55.34 2.36.47A2 2 0 0 1 22 16.92z"/>
+</svg>
+ +91 987 654 3210</p>
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="#6B1837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+  <rect x="3" y="5" width="18" height="14" rx="2" />
+  <polyline points="3 7 12 13 21 7" />
+</svg>
+ Contact@thedesserthouse.in</p>
+            <div class="social-icons">
+                <span><img src="socialicon.png"></span>
+                            </div>
+        </div>
+
+    </div>
+
+
+    <p class="copy">2024 @thedesserthouse.in</p>
+</footer>
+
+</body>
+</html>

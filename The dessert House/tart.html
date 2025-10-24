@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tart</title>
+  <link rel="stylesheet" href="headerfooter.css">
+  <style>
+    body {
+  font-family: "Poppins", sans-serif;
+  background-color: #ffffff;
+  margin: 0;
+  padding: 0;
+  width: 1440px;
+  gap: 75px;
+}
+
+.pastries {
+  text-align: center;
+  padding: 0 110px 20px;
+}
+
+.pastries h2 {
+  color: #7b2b0e;
+  font-size: 22px;
+  margin-bottom: 30px;
+  font-weight: 600;
+}
+
+/* Grid layout */
+.pastry-grid {
+  display: grid;
+  max-width: 1097px;
+  grid-template-columns: repeat(3, minmax(200px, 1fr));
+  gap: 74px;
+  justify-items: center;
+}
+
+/* Card design */
+.card {
+  background-color: #fce8ec;
+  border: 1px solid #d5b1b7;
+  border-radius: 10px;
+  width: 300px;
+  height: 450px;
+  text-align: center;
+  padding: 10px;
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.1);
+}
+.card img {
+  width: 275px;
+  height: 275px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.card h3 {
+  font-size: 24px;
+  margin: 10px 0 5px;
+  color: #710125;
+  font-weight: 600;
+  text-align: left;
+}
+
+.card p {
+  margin: 0 0 10px;
+  color: #000;
+  font-size: 24px;
+  text-align: left;
+  font-weight: 600;
+}
+
+.card button {
+  background-color: #D72D52;
+  color: white;
+  border: 1px;
+  font-size: 24px;
+  font-weight: 600;
+  border-radius: 20px;
+  padding: 6px 15px;
+  font-size: 13px;
+  cursor: pointer;
+  width: 174px;
+  height: 49px;
+}
+
+/* Responsive for small screens */
+@media (max-width: 600px) {
+  .card {
+    width: 160px;
+  }
+  .card img {
+    height: 130px;
+  }
+}
+
+  </style>
+</head>
+<body>
+ <header>
+        <nav class="navbar">
+  
+  <!-- Logo -->
+  <div class="logo">
+      <img src="dessert logo.png" alt="logo">
+  </div>
+
+  <!-- Menu -->
+  <ul class="nav-links">
+      <li><a href="about.html">About Us</a></li>
+      <li><div class="drpdown" id="dessertsDropdown">
+  <div class="drpdown-selected">Desserts</div>
+  <div class="drpdown-options" id="dropdownOptions">
+    <a class="option-tag" href="/all dessert.html">All Dessert</a>
+    <a class="option-tag" href="/brownies.html">Brownies</a>
+    <a class="option-tag" href="/pastries.html">Pastry</a>
+    <a class="option-tag" href="/cupcake.html">Cup cake</a>
+    <a class="option-tag" href="/tart.html">Tart</a>
+    <a class="option-tag" href="/teacake.html">Tea cake</a>
+    <a class="option-tag" href="/jarcake.html">Jar cake</a>
+    <a class="option-tag" href="/combos.html">Combos</a>
+ </div>
+</div>
+
+<script>
+  const drpdown = document.getElementById('dessertsDropdown');
+  const options = document.getElementById('dropdownOptions');
+
+  drpdown.addEventListener('click', function(event) {
+    options.style.display = options.style.display === 'block' ? 'none' : 'block';
+  });
+
+  // Optional: Click outside closes the dropdown
+  document.addEventListener('click', function(event) {
+    if (!drpdown.contains(event.target)) {
+      options.style.display = 'none';
+    }
+  });
+</script></li>
+      <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <!-- Search -->
+  <div class="search-box">
+      
+      <div class="dropdown" id="dropdown">
+  <div class="selected"><input type="text" placeholder="Search..">    <span class="search-icon">🔍</span>
+</div>
+  <div class="options">
+    <a class="option-tag" href="#">Brownies</a>
+    <a class="option-tag" href="#">Pastry</a>
+    <a class="option-tag" href="#">Cup cake</a>
+    <a class="option-tag" href="#">Tart</a>
+    <a class="option-tag" href="#">Tea cake</a>
+    <a class="option-tag" href="#">Jar cake</a>
+  </div>
+</div>
+
+<script>
+  const dropdown = document.getElementById('dropdown');
+  dropdown.addEventListener('click', () => {
+    dropdown.classList.toggle('open');
+  });
+</script>
+      
+  </div>
+
+<!-- The login button that triggers the popup -->
+<button id="loginBtn">Login/sign Up</button>
+
+<!-- Popup Modal -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-content">
+    <button class="close-btn" id="closeModal">&times;</button>
+    <h2><b>Login / Sign Up</b></h2>
+    <input type="text" class="input-mobile" id="loginInput" placeholder="Enter Mobile Number">
+<a href="#" class="email-link" id="toggleLink">With Email</a>
+
+    <button class="otp-btn">
+      Get OTP <span class="arrow">&#8594;</span>
+    </button>
+    <p class="terms-txt">
+      By continuing I agree to The Dessert House’s Terms and Conditions and Privacy Policy.
+    </p>
+  </div>
+</div>
+    <script>
+const loginBtn = document.getElementById('loginBtn');
+const loginModal = document.getElementById('loginModal');
+const closeModal = document.getElementById('closeModal');
+
+// Show modal on login button click
+loginBtn.onclick = function() {
+  loginModal.style.display = "flex";
+}
+
+// Hide modal on close button click
+closeModal.onclick = function() {
+  loginModal.style.display = "none";
+}
+
+// Optionally: hide modal if click outside modal-content
+window.onclick = function(event) {
+  if (event.target === loginModal) {
+    loginModal.style.display = "none";
+  }
+};
+const toggleLink = document.getElementById('toggleLink');
+const loginInput = document.getElementById('loginInput');
+
+toggleLink.addEventListener('click', function(e) {
+  e.preventDefault();
+  if (toggleLink.textContent === "With Email") {
+    toggleLink.textContent = "With Mobile";
+    loginInput.placeholder = "Enter Email";
+    loginInput.type = "email";
+  } else {
+    toggleLink.textContent = "With Email";
+    loginInput.placeholder = "Enter Mobile Number";
+    loginInput.type = "text";
+  }
+});
+
+</script>
+
+</nav>
+      </header> 
+
+  <section class="pastries">
+    <h2>Tart</h2>
+
+    <div class="pastry-grid">
+      <div class="card">
+        <img src="2c556707246d8becf381ad7ff7e501b46ef09a88.png" alt="Butterscotch Pastry">
+        <h3>Banoffee High Tart</h3>
+        <p>Rs. 150/-</p>
+        <button>Order Online</button>
+      </div>
+
+      <div class="card">
+        <img src="866e1326247391b18a8f0c920f78538fe94d1733.png" alt="Black Forest Pastry">
+        <h3>Lemon Tart</h3>
+        <p>Rs.150/-</p>
+        <button>Order Online</button>
+      </div>
+
+      <div class="card">
+        <img src="94b5e9a627d43b542d9492ae799d5cf0e60b717c.jpg" alt="Red Velvet Pastry">
+        <h3>Chocolate Tart</h3>
+        <p>Rs. 150/-</p>
+        <button>Order Online</button>
+      </div>
+
+      <div class="card">
+        <img src="2c556707246d8becf381ad7ff7e501b46ef09a88.png" alt="Butterscotch Pastry">
+        <h3>Banoffee High Tart</h3>
+        <p>Rs. 150/-</p>
+        <button>Order Online</button>
+      </div>
+
+      <div class="card">
+        <img src="866e1326247391b18a8f0c920f78538fe94d1733.png" alt="Black Forest Pastry">
+        <h3>Lemon Tart</h3>
+        <p>Rs. 150/-</p>
+        <button>Order Online</button>
+      </div>
+
+      <div class="card">
+        <img src="94b5e9a627d43b542d9492ae799d5cf0e60b717c.jpg" alt="Red Velvet Pastry">
+        <h3>Chocolate Tart</h3>
+        <p>Rs. 150/-</p>
+        <button>Order Online</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+<footer>
+
+    <h2 class="title">Quick links</h2>
+
+    <div class="footer-container">
+
+        <!-- Left Logo -->
+        <div class="footer-logo">
+            <img src="dessert logo.png" alt="logo">
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Quick Links -->
+        <div class="footer-links">
+            <p><a href="/about.html">About Us</a></p>
+            <p><a href="/all dessert.html">Desserts</a></p>
+           <p> <a href="contact.html">Contact</a></p>
+           <p> <a href="/blog.html">Blogs</a></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Policies -->
+        <div class="footer-links">
+            <p><a href="faq.html">FAQ</a></p>
+            <p><a href="policy.html">Privacy Policy</a></p>
+            <p><a href="terms.html">Terms and Conditions</a></p>
+            <p><a href="refund.html">Refund Policy</a></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Contact -->
+        <div class="footer-contact">
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6B1837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.51 19.51 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.81.28 1.6.47 2.36a2 2 0 0 1-.45 2L7.91 9.09a16 16 0 0 0 6 6l2-1.21a2 2 0 0 1 2 .46c.76.19 1.55.34 2.36.47A2 2 0 0 1 22 16.92z"/>
+</svg>
+ +91 987 654 3210</p>
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="#6B1837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+  <rect x="3" y="5" width="18" height="14" rx="2" />
+  <polyline points="3 7 12 13 21 7" />
+</svg>
+ Contact@thedesserthouse.in</p>
+            <div class="social-icons">
+                <span><img src="socialicon.png"></span>
+                            </div>
+        </div>
+
+    </div>
+
+    <p class="copy">2024 @thedesserthouse.in</p>
+</footer>
+
+</body>
+</html>

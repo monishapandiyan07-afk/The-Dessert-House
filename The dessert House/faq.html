@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="stylesheet" href="headerfooter.css">
+
+<title>FAQ Section</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background-color: #fff;
+    color: #333;
+  }
+  h1 {
+    color: #800040;
+    font-weight: 600;
+    margin-bottom: 20px;
+  }
+  .faq-item {
+    background-color: #f6e4e6;
+    border-radius: 20px;
+    padding: 15px 20px;
+    margin-bottom: 10px;
+    position: relative;
+  }
+  .faq-item.active {
+    border-left: 6px solid #800040;
+  }
+  .faq-question {
+    font-weight: 700;
+    color: #800040;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+  }
+  .faq-question .icon {
+    font-weight: 700;
+    color: #800040;
+    font-size: 18px;
+    margin-right: 10px;
+    user-select: none;
+  }
+  .faq-answer {
+    margin-top: 8px;
+    font-weight: 600;
+    color: #333;
+  }
+</style>
+</head>
+<body>
+ <header>
+        <nav class="navbar">
+  
+  <!-- Logo -->
+  <div class="logo">
+      <img src="dessert logo.png" alt="logo">
+  </div>
+
+  <!-- Menu -->
+  <ul class="nav-links">
+      <li><a href="about.html">About Us</a></li>
+      <li><div class="drpdown" id="dessertsDropdown">
+  <div class="drpdown-selected">Desserts</div>
+  <div class="drpdown-options" id="dropdownOptions">
+    <a class="option-tag" href="/all dessert.html">All Dessert</a>
+    <a class="option-tag" href="/brownies.html">Brownies</a>
+    <a class="option-tag" href="/pastries.html">Pastry</a>
+    <a class="option-tag" href="/cupcake.html">Cup cake</a>
+    <a class="option-tag" href="/tart.html">Tart</a>
+    <a class="option-tag" href="/teacake.html">Tea cake</a>
+    <a class="option-tag" href="/jarcake.html">Jar cake</a>
+    <a class="option-tag" href="/combos.html">Combos</a>
+ </div>
+</div>
+
+<script>
+  const drpdown = document.getElementById('dessertsDropdown');
+  const options = document.getElementById('dropdownOptions');
+
+  drpdown.addEventListener('click', function(event) {
+    options.style.display = options.style.display === 'block' ? 'none' : 'block';
+  });
+
+  // Optional: Click outside closes the dropdown
+  document.addEventListener('click', function(event) {
+    if (!drpdown.contains(event.target)) {
+      options.style.display = 'none';
+    }
+  });
+</script></li>
+      <li><a href="contact.html">Contact</a></li>
+  </ul>
+
+  <!-- Search -->
+  <div class="search-box">
+      
+      <div class="dropdown" id="dropdown">
+  <div class="selected"><input type="text" placeholder="Search..">    <span class="search-icon">🔍</span>
+</div>
+  <div class="options">
+    <a class="option-tag" href="#">Brownies</a>
+    <a class="option-tag" href="#">Pastry</a>
+    <a class="option-tag" href="#">Cup cake</a>
+    <a class="option-tag" href="#">Tart</a>
+    <a class="option-tag" href="#">Tea cake</a>
+    <a class="option-tag" href="#">Jar cake</a>
+  </div>
+</div>
+
+<script>
+  const dropdown = document.getElementById('dropdown');
+  dropdown.addEventListener('click', () => {
+    dropdown.classList.toggle('open');
+  });
+</script>
+      
+  </div>
+
+<!-- The login button that triggers the popup -->
+<button id="loginBtn">Login/sign Up</button>
+
+<!-- Popup Modal -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal-content">
+    <button class="close-btn" id="closeModal">&times;</button>
+    <h2><b>Login / Sign Up</b></h2>
+    <input type="text" class="input-mobile" id="loginInput" placeholder="Enter Mobile Number">
+<a href="#" class="email-link" id="toggleLink">With Email</a>
+
+    <button class="otp-btn">
+      Get OTP <span class="arrow">&#8594;</span>
+    </button>
+    <p class="terms-txt">
+      By continuing I agree to The Dessert House’s Terms and Conditions and Privacy Policy.
+    </p>
+  </div>
+</div>
+    <script>
+const loginBtn = document.getElementById('loginBtn');
+const loginModal = document.getElementById('loginModal');
+const closeModal = document.getElementById('closeModal');
+
+// Show modal on login button click
+loginBtn.onclick = function() {
+  loginModal.style.display = "flex";
+}
+
+// Hide modal on close button click
+closeModal.onclick = function() {
+  loginModal.style.display = "none";
+}
+
+// Optionally: hide modal if click outside modal-content
+window.onclick = function(event) {
+  if (event.target === loginModal) {
+    loginModal.style.display = "none";
+  }
+};
+const toggleLink = document.getElementById('toggleLink');
+const loginInput = document.getElementById('loginInput');
+
+toggleLink.addEventListener('click', function(e) {
+  e.preventDefault();
+  if (toggleLink.textContent === "With Email") {
+    toggleLink.textContent = "With Mobile";
+    loginInput.placeholder = "Enter Email";
+    loginInput.type = "email";
+  } else {
+    toggleLink.textContent = "With Email";
+    loginInput.placeholder = "Enter Mobile Number";
+    loginInput.type = "text";
+  }
+});
+
+</script>
+
+</nav>
+      </header> 
+
+<h1>Frequently Asked Questions (FAQ)</h1>
+
+<div class="faq-item active">
+  <div class="faq-question">
+    <span class="icon">—</span>
+    Who is the owner of The Dessert House?
+  </div>
+  <div class="faq-answer">
+    Iswarya Balamurugan is the Founder and Creative Director of The Dessert House, established in 2024. Today, it is professionally managed in India.
+  </div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">
+    <span class="icon">+</span>
+    Are the brownies eggless?
+  </div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">
+    <span class="icon">+</span>
+    How can I order?
+  </div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">
+    <span class="icon">+</span>
+    How long do the brownies last?
+  </div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">
+    <span class="icon">+</span>
+    How should I store your products?
+  </div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">
+    <span class="icon">+</span>
+    Can I microwave or heat the products?
+  </div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">
+    <span class="icon">+</span>
+    Do you offer sugar-free and vegan or gluten-free products?
+  </div>
+</div>
+
+<div class="faq-item">
+  <div class="faq-question">
+    <span class="icon">+</span>
+    Does your website also deliver on Sundays and public holidays?
+  </div>
+</div>
+<!-- Footer -->
+<footer>
+
+    <h2 class="title">Quick links</h2>
+
+    <div class="footer-container">
+
+        <!-- Left Logo -->
+        <div class="footer-logo">
+            <img src="dessert logo.png" alt="logo">
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Quick Links -->
+        <div class="footer-links">
+            <p><a href="/about.html">About Us</a></p>
+            <p><a href="/all dessert.html">Desserts</a></p>
+           <p> <a href="contact.html">Contact</a></p>
+           <p> <a href="/blog.html">Blogs</a></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Policies -->
+        <div class="footer-links">
+            <p><a href="faq.html">FAQ</a></p>
+            <p><a href="policy.html">Privacy Policy</a></p>
+            <p><a href="terms.html">Terms and Conditions</a></p>
+            <p><a href="refund.html">Refund Policy</a></p>
+        </div>
+
+        <div class="divider"></div>
+
+        <!-- Contact -->
+        <div class="footer-contact">
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#6B1837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.51 19.51 0 0 1-6-6A19.8 19.8 0 0 1 2.08 4.18 2 2 0 0 1 4.06 2h3a2 2 0 0 1 2 1.72c.13.81.28 1.6.47 2.36a2 2 0 0 1-.45 2L7.91 9.09a16 16 0 0 0 6 6l2-1.21a2 2 0 0 1 2 .46c.76.19 1.55.34 2.36.47A2 2 0 0 1 22 16.92z"/>
+</svg>
+ +91 987 654 3210</p>
+            <p><svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="none" stroke="#6B1837" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+  <rect x="3" y="5" width="18" height="14" rx="2" />
+  <polyline points="3 7 12 13 21 7" />
+</svg>
+ Contact@thedesserthouse.in</p>
+            <div class="social-icons">
+                <span><img src="socialicon.png"></span>
+                            </div>
+        </div>
+
+    </div>
+
+
+    <p class="copy">2024 @thedesserthouse.in</p>
+</footer>
+
+</body>
+</html>
